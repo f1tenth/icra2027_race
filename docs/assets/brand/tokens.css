@@ -1,0 +1,161 @@
+/* Roboracer brand tokens: colours, fonts, type scale, spacing, shape, shadow, motion.
+ *
+ * The values are roboracer.ai's own (the tokens table of docs/design.md, "The brand layer",
+ * and the custom properties of the live stylesheet); see README.md in this folder for
+ * where each one comes from.
+ * This file only defines custom properties: it styles nothing. The fonts are declared in
+ * fonts/fonts.css. Nothing else in the toolkit defines a colour or a font.
+ */
+
+:root {
+  /* Paper: light grounds */
+  --rr-paper-50: #fbfbfd;
+  --rr-paper-100: #f3f4f8;
+  --rr-paper-200: #e6e8f0;
+  --rr-white: #ffffff;
+
+  /* Ink: dark surfaces */
+  --rr-ink-950: #07070d;
+  --rr-ink-900: #0e0f1a;
+  --rr-ink-800: #171a2b;
+  --rr-ink-700: #242841;
+
+  /* Text, on paper and on ink */
+  --rr-text-strong: #0b0c14;
+  --rr-text-body: #3b3f55;
+  --rr-text-muted: #62677f;
+  --rr-text-on-ink: #f5f5fa;
+  --rr-text-on-ink-muted: #a8acc4;
+
+  /* Accents. Violet is the primary button. Cyan, magenta and amber are for ink grounds
+     (too light for text on paper); violet, deep violet and deep magenta read on paper. */
+  --rr-violet: #7c3aed;
+  --rr-violet-deep: #6d28d9;
+  --rr-cyan: #00d1da;
+  --rr-magenta: #d946ef;
+  --rr-magenta-bright: #e879f9;
+  --rr-magenta-deep: #a21caf;
+  --rr-race: #f59e0b;
+  /* Made for the toolkit (roboracer.ai has no such colour): violet light enough for
+     text, links and focus rings on ink, and race amber deep enough for text on paper */
+  --rr-violet-light: #a78bfa;
+  --rr-race-deep: #b45309;
+
+  /* Tints: a selected or highlighted ground, under strong text */
+  --rr-violet-tint: #7c3aed1a;
+  --rr-violet-tint-on-ink: #a78bfa29;
+  --rr-cyan-tint: #00d1da24;
+
+  /* Status: errors, warnings and success, on paper and on ink, each with a tint for its
+     ground. The toolkit's own (roboracer.ai shows no status); every pair is AA. */
+  --rr-danger: #c4161c;
+  --rr-danger-tint: #fdeceb;
+  --rr-danger-on-ink: #ff8a80;
+  --rr-danger-tint-on-ink: #3a1d1d;
+  --rr-warning: #8a5a00;
+  --rr-warning-tint: #fff3d6;
+  --rr-warning-on-ink: #f2c063;
+  --rr-warning-tint-on-ink: #3a2e14;
+  --rr-success: #17703f;
+  --rr-success-tint: #e3f4ea;
+  --rr-success-on-ink: #6fd49b;
+  --rr-success-tint-on-ink: #16301f;
+
+  /* The gradient: an accent (a rule, a hairline), never a ground for text */
+  --rr-grad-start: #fb00ff;
+  --rr-gradient: linear-gradient(90deg, var(--rr-cyan), var(--rr-grad-start), var(--rr-violet-deep));
+  /* The logo mark's own two stops */
+  --rr-gradient-logo: linear-gradient(90deg, #00d1da, #fc00ff);
+
+  /* Hairlines: paper-200 and text at 40% on paper (outline buttons); text-on-ink at
+     10% and 40% on ink. Form controls take line-control on paper and line-on-ink-strong
+     on ink: both 3:1 against their ground. */
+  --rr-line: var(--rr-paper-200);
+  --rr-line-strong: #0b0c1466;
+  --rr-line-control: #0b0c1480;
+  --rr-line-on-ink: #f5f5fa1a;
+  --rr-line-on-ink-strong: #f5f5fa66;
+
+  /* Scrims: ink laid over a photo. The strong one is under text. */
+  --rr-scrim-strong: #07070dd1;
+  --rr-scrim-soft: #07070d40;
+  /* Lighter scrims over the hero video, the text kept legible by a shadow (IV 2027) */
+  --rr-scrim-medium: #07070d99;
+  --rr-scrim-light: #07070d66;
+  /* Behind a dialog */
+  --rr-backdrop: #07070d80;
+
+  /* Fonts */
+  --rr-font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --rr-font-text: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --rr-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* The About page's labels (eyebrows, facts, titles) in place of the monospace (IV 2027) */
+  --rr-font-label: "Red Hat Text", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --rr-font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  --rr-weight-regular: 400;
+  --rr-weight-medium: 500;
+  --rr-weight-semibold: 600;
+  --rr-weight-bold: 700;
+
+  /* Type scale: display sizes (Space Grotesk), lead, body, small, eyebrow; each size
+     with its line height (leading) and, where it has one, its tracking */
+  --rr-size-display-xl: clamp(2.75rem, 6vw, 5.5rem);
+  --rr-leading-display-xl: 0.98;
+  --rr-tracking-display-xl: -0.03em;
+  --rr-size-display-l: clamp(2.25rem, 4.5vw, 4rem);
+  --rr-leading-display-l: 0.98;
+  --rr-tracking-display-l: -0.03em;
+  --rr-size-display-m: clamp(1.75rem, 3vw, 2.75rem);
+  --rr-leading-display-m: 1.02;
+  --rr-tracking-display-m: -0.02em;
+  --rr-size-display-s: clamp(1.375rem, 2.2vw, 1.875rem);
+  --rr-leading-display-s: 1.08;
+  --rr-tracking-display-s: -0.015em;
+  --rr-size-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --rr-leading-lead: 1.55;
+  --rr-size-body: 1rem;
+  --rr-leading-body: 1.6;
+  --rr-size-small: 0.875rem;
+  --rr-leading-small: 1.5;
+  --rr-size-eyebrow: 0.75rem;
+  --rr-leading-eyebrow: 1.2;
+  --rr-tracking-eyebrow: 0.14em;
+
+  /* Spacing and layout */
+  --rr-space: 0.25rem;
+  --rr-space-gutter: 1.5rem;
+  --rr-space-section: clamp(5rem, 12vw, 10rem);
+  --rr-space-section-tight: clamp(3rem, 7vw, 6rem);
+  --rr-nav-height: 4.5rem;
+  --rr-container-content: 72rem;
+  --rr-container-wide: 90rem;
+  --rr-measure: 46rem;
+
+  /* Shape */
+  --rr-radius-btn: 0.25rem;
+  --rr-radius-card: 0.25rem;
+  --rr-radius-media: 0.375rem;
+  --rr-radius-pill: 999px;
+
+  /* Shadow */
+  --rr-shadow-card: 0 1px 2px #0b0c140f, 0 4px 12px #0b0c140f;
+  --rr-shadow-card-hover: 0 2px 4px #0b0c1414, 0 12px 28px #0b0c141a;
+  --rr-shadow-nav: 0 2px 8px #0b0c1414;
+  --rr-shadow-overlay: 0 12px 40px #07070d40;
+
+  /* Motion */
+  --rr-duration-fast: 0.18s;
+  --rr-duration-base: 0.42s;
+  --rr-duration-slow: 0.9s;
+  --rr-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --rr-ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Reduced motion: every duration drops to zero, so anything timed on these tokens stops. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rr-duration-fast: 0s;
+    --rr-duration-base: 0s;
+    --rr-duration-slow: 0s;
+  }
+}

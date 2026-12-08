@@ -1,0 +1,3 @@
+[submodule "roboracer_event_tools"]
+	path = roboracer_event_tools
+	url = https://github.com/f1tenth/roboracer_event_tools.git
